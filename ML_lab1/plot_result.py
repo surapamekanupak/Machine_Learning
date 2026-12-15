@@ -45,21 +45,34 @@ def plot_cluster_pca():
     cluster_cols = [c for c in ["cluster_k2", "cluster_k3"] if c in res.columns]
     if not cluster_cols:
         return
+    cluster_labels = {"cluster_k2": { 
+                    0: "Normal usage",
+                    1: "High usage",},
+                    "cluster_k3": {
+                    0: "Normal usage",
+                    1: "High usage",
+                    2: "Short history (326days)"}}
 
     fig, axes = plt.subplots(1, len(cluster_cols), figsize=(7 * len(cluster_cols), 5.5))
     if len(cluster_cols) == 1:
         axes = [axes]
 
     for ax, col in zip(axes, cluster_cols):
+        col_map = cluster_labels.get(col, {})
         for idx, c in enumerate(sorted(res[col].dropna().unique())):
+            c_int = int(c) if float(c).is_integer() else c
             sub = res[res[col] == c]
-            ax.scatter(sub["pc1"],sub["pc2"],s=45,
-            color=COLORS[idx % len(COLORS)],
-            label=f"Cluster {c}")
+            desc = col_map.get(c_int, "Other")
+            ax.scatter(
+                sub["pc1"],
+                sub["pc2"],
+                s=45,
+                color=COLORS[idx % len(COLORS)],
+                label=f"Cluster {c_int}: {desc} (n={len(sub)})")
         ax.set_title(f"PCA 2D ({col})")
         ax.set_xlabel("PC1")
         ax.set_ylabel("PC2")
-        ax.legend(fontsize=9)
+        ax.legend(fontsize=8.5)
 
     plt.tight_layout()
     plt.savefig(os.path.join(FIG_DIR, "2_cluster_pca.png"), dpi=150)
