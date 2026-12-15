@@ -3,7 +3,7 @@
 K-Means clustering workflow for smart meter daily energy data.
 
 ## Pipeline Order
-1. `load_data.py` - Load raw meter data (15000 rows)
+1. `load_data.py` - Load raw meter data
 2. `preprocess.py` - Aggregate and engineer meter features
 3. `k_mean.py` - Elbow/Silhouette analysis, K-Means (k=2, k=3), and PCA
 4. `evaluation.py` - Evaluate clustering metrics and cluster summaries
