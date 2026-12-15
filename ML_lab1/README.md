@@ -10,8 +10,8 @@ K-Means clustering workflow for smart meter daily energy data.
 5. 'tune_kmean.py' - Grid search and stability test across random seeds
 6. 'plot_result.py' - Save plots to 'figures/'
 
-'requirement.txt' - Install the required Python packages before running the pipeline
-Run 'Run_all.py' to execute all steps sequentially.
+- 'requirement.txt' - Install the required Python packages before running the pipeline
+- Run 'Run_all.py' to execute all steps sequentially.
 
 ## Experimental Results
 * **Dataset & Feature** : โหลดข้อมูลการใช้ไฟจำนวน 15000 แถว ครอบคลุมมิเตอร์ 21 เครื่อง(LCLid)
