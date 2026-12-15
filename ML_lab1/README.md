@@ -9,9 +9,8 @@ K-Means clustering workflow for smart meter daily energy data.
 4. 'evaluation.py' - Evaluate clustering metrics and cluster summaries
 5. 'tune_kmean.py' - Grid search and stability test across random seeds
 6. 'plot_result.py' - Save plots to 'figures/'
-'requirement.txt' - Install the required Python packages before running the pipeline
 
-## Run All
+'requirement.txt' - Install the required Python packages before running the pipeline
 Run 'Run_all.py' to execute all steps sequentially.
 
 ## Experimental Results
