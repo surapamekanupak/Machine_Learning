@@ -15,7 +15,7 @@ Run `Run_all.py` to execute all steps sequentially.
 
 ## Experimental Results (Full Dataset: 5,561 Meters)
 
-### 1. Cluster Selection (`k = 2` vs `k = 3`)
+### 1. Cluster Selection (k = 2 vs k = 3)
 
 | Model | Clusters (k) | Silhouette | Davies-Bouldin | Calinski-Harabasz |
 | :--- | :---: | :---: | :---: | :---: |
