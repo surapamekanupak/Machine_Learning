@@ -17,10 +17,10 @@ Run `Run_all.py` to execute all steps sequentially.
 
 ### 1. Cluster Selection (`k = 2` vs `k = 3`)
 
-| Model | Clusters (`k`) | Silhouette | Davies-Bouldin | Calinski-Harabasz |
+| Model | Clusters (k) | Silhouette | Davies-Bouldin | Calinski-Harabasz |
 | :--- | :---: | :---: | :---: | :---: |
-| **K-Means** | `k = 2` | **0.5153** | **0.9946** | **2784.0408** |
-| **K-Means** | `k = 3` | 0.3607 | 1.1136 | 2265.4687 |
+| **K-Means** | k = 2 | **0.5153** | **0.9946** | **2784.0408** |
+| **K-Means** | k = 3 | 0.3607 | 1.1136 | 2265.4687 |
 
 * โมเดล **K-Means (`k = 2`)** ให้ผลลัพธ์โดยรวมดีกว่า `k = 3` ในทุกตัวชี้วัดภายใน และสอดคล้องกับกราฟ Elbow & Silhouette (`1_elbow.png`) ที่ค่า Silhouette สูงสุดที่ `k = 2` (`0.5153`) ก่อนลดลงในช่วง `k = 3–6` (`0.3032–0.3655`)
 * ทั้งนี้ `k = 3` ยังมีประโยชน์ในการจำแนกกลุ่มผู้ใช้น้ำหนักปานกลางและกลุ่มที่ใช้ไฟฟ้าสูงมากออกจากกันได้ละเอียดขึ้น
