@@ -28,9 +28,9 @@ flowchart TD
     D --> E["Step 4: decision_tree.py<br/>เทรน Baseline Decision Tree, result_csv/04_*"]
     E --> F["Step 5: fine_tune.py<br/>จูนด้วย GridSearchCV , result_csv/05_*"]
     F --> G["Step 6: ประเมินและเปรียบเทียบผล"]
+```
 
-
-
+```text
      ML_Lab2/
 ├── load_data.py          # Step 1: โหลดไฟล์ ECGCvdata.csv -> result_csv/01_*
 ├── plot_data.py          # Step 2: สร้างกราฟสำรวจข้อมูล (EDA) -> result_plot/02_*.png
@@ -41,3 +41,4 @@ flowchart TD
 ├── result_csv/           # ตารางผลลัพธ์และรายงานการประเมิน (.csv)
 ├── result_plot/          # กราฟผลลัพธ์ทั้งหมด (.png)
 └── model/                # ไฟล์โมเดลไบนารี (.pkl): dt_base.pkl, dt_best.pkl
+```
