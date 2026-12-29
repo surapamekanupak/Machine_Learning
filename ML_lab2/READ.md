@@ -32,16 +32,16 @@ flowchart TD
 # Project Structure
 ```text
 ML_Lab2/
-├── code/
-    ├──run_proj.py            # Runs the whole project.
+└── code/
+    ├── run_proj.py           # Runs the whole project.
     ├── load_data.py          # Step 1: โหลดไฟล์ ECGCvdata.csv -> result_csv/01_*
     ├── plot_data.py          # Step 2: สร้างกราฟสำรวจข้อมูล (EDA) -> result_plot/02_*.png
     ├── preprocess.py         # Step 3: เตรียมข้อมูล แปลงคลาส และแบ่ง train/test -> result_csv/train_data.csv, test_data.csv
     ├── decision_tree.py      # Step 4: เทรนโมเดลตั้งต้น -> result_csv/04_*.csv, model/dt_base.pkl
     ├── fine_tune.py          # Step 5: จูนพารามิเตอร์ด้วย GridSearchCV -> result_csv/05_*.csv, model/dt_best.pkl
-├── data/                 # เก็บชุดข้อมูลดิบ ECGCvdata.csv
-├── result_csv/           # ตารางผลลัพธ์และรายงานการประเมิน (.csv)
-├── result_plot/          # กราฟผลลัพธ์ทั้งหมด (.png)
-└── model/                # ไฟล์โมเดลไบนารี (.pkl): dt_base.pkl, dt_best.pkl
+├── data/                     # เก็บชุดข้อมูลดิบ ECGCvdata.csv
+├── result_csv/               # ตารางผลลัพธ์และรายงานการประเมิน (.csv)
+├── result_plot/              # กราฟผลลัพธ์ทั้งหมด (.png)
+└── model/                    # ไฟล์โมเดลไบนารี (.pkl): dt_base.pkl, dt_best.pkl
 ```
 แต่ละไฟล์สามารถรันแยกเดี่ยวได้ โดยขั้นตอนถัดไปจะเรียกใช้ไฟล์ train_data.csv, test_data.csv หรือไฟล์โมเดล .pkl ที่บันทึกไว้ก่อนหน้า
