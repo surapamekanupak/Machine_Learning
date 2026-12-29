@@ -82,7 +82,6 @@ Decision Tree, tuned | 0.95 | 0.95 | 0.95 | 0.95 | 10 | 23 |
 | Accuracy vs max_depth | Baseline vs Tuned |
 | :---: | :---: |
 | ![Accuracy vs max_depth](result_plot/05_depth_curve.png) | ![Baseline vs Tuned](result_plot/06_compare_models.png) |
-| **Accuracy vs max_depth**<br/>Validation นิ่งแถว 0.97 ขณะที่ Train เข้าใกล้ 1.00 เมื่อต้นไม้ลึกขึ้น | **Baseline vs Tuned**<br/>ทั้งสองโมเดลได้ 0.9500 เท่ากันบนชุดทดสอบ แต่ Tuned กระชับกว่า |
-ข้อมูลเพิ่มเติมที่อยากให้คุณเช็ก/ส่งเพิ่ม (ถ้าอยากให้เป๊ะ 100%)
+| **Accuracy vs max_depth**<br/>Validation นิ่งแถว 0.97 ขณะที่ Train เข้าใกล้ 1.00 เมื่อต้นไม้ลึกขึ้น | **Baseline vs Tuned**<br/>ทั้งสองโมเดลได้ 0.9500 เท่ากันบนชุดทดสอบ
 
 
