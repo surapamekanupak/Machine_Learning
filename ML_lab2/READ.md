@@ -31,7 +31,7 @@ flowchart TD
 ```
 
 ```text
-     ML_Lab2/
+ML_Lab2/
 ├── load_data.py          # Step 1: โหลดไฟล์ ECGCvdata.csv -> result_csv/01_*
 ├── plot_data.py          # Step 2: สร้างกราฟสำรวจข้อมูล (EDA) -> result_plot/02_*.png
 ├── preprocess.py         # Step 3: เตรียมข้อมูล แปลงคลาส และแบ่ง train/test -> result_csv/train_data.csv, test_data.csv
@@ -42,3 +42,4 @@ flowchart TD
 ├── result_plot/          # กราฟผลลัพธ์ทั้งหมด (.png)
 └── model/                # ไฟล์โมเดลไบนารี (.pkl): dt_base.pkl, dt_best.pkl
 ```
+แต่ละไฟล์สามารถรันแยกเดี่ยวได้ โดยขั้นตอนถัดไปจะเรียกใช้ไฟล์ train_data.csv, test_data.csv หรือไฟล์โมเดล .pkl ที่บันทึกไว้ก่อนหน้า
