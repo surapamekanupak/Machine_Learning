@@ -18,11 +18,10 @@
 | พารามิเตอร์ที่ดีที่สุด | `criterion='gini'`, `max_depth=10`, `min_samples_leaf=1`, `min_samples_split=2` (CV accuracy: `0.9729`) |
 | ตัวชี้วัด | Accuracy, Precision, Recall, F1-score (macro & weighted), Confusion Matrix, ความลึกของต้นไม้ และจำนวนใบ |
 
-## ผังงานการทำงาน (Workflow Flowchart)
-
-```mermaid
 flowchart TD
     A["data/ECGCvdata.csv (1200 x 55)"] --> B["Step 1: load_data.py<br/>โหลดข้อมูล -> result_csv/01_*"]
     B --> C["Step 2: plot_data.py (EDA)<br/>สร้างกราฟสำรวจข้อมูล -> result_plot/02_*.png"]
-    B --> D["Step 3: preprocess.py<br/>เติมค่าหาย แปลงป้ายกำกับ แบ่ง 80/20<br/>train_data.csv / test_data.csv"]
+    C --> D["Step 3: preprocess.py<br/>เติมค่าหาย แปลงป้ายกำกับ แบ่ง 80/20<br/>train_data.csv / test_data.csv"]
     D --> E["Step 4: decision_tree.py<br/>เทรน Baseline Decision Tree<br/>model/dt_base.pkl, result_csv/04_*"]
+    E --> F["Step 5: fine_tune.py<br/>จูนด้วย GridSearchCV (5-fold CV)<br/>model/dt_best.pkl, result_csv/05_*"]
+    F --> G["Step 6: ประเมินและเปรียบเทียบผล<br/>Confusion Matrix & Classification Report"]
