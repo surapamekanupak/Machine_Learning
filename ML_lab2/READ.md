@@ -1,31 +1,31 @@
-# ML_Lab2 — ECG Signal Classification (ใบงานที่ 3)
+# ML_Lab2 — การจำแนกสัญญาณคลื่นไฟฟ้าหัวใจ (ECG Signal Classification)
 
-ECG Signal Classification is a modular Python project that uses a **Decision Tree Classifier** to classify Electrocardiogram (ECG) signals (`ECGCvdata.csv`) into four categories: **AFF**, **ARR**, **CHF**, and **NSR**. It follows a 6-step pipeline covering data loading, exploratory data analysis (EDA), preprocessing, baseline training, hyperparameter tuning with `GridSearchCV`, and evaluation, with outputs saved as `.csv`, `.png`, and `.pkl` artifacts.
+โปรเจกต์นี้เป็นงานแลป **ใบงานที่ 3: Classification (พื้นฐานการจำแนก)** ที่ใช้โมเดล **Decision Tree Classifier** ในการจำแนกข้อมูลสัญญาณคลื่นไฟฟ้าหัวใจ (`ECGCvdata.csv`) ออกเป็น 4 คลาส ได้แก่ **AFF**, **ARR**, **CHF** และ **NSR** โดยพัฒนาโค้ดแบบแยกโมดูลเป็น 6 ขั้นตอน ตั้งแต่การโหลดข้อมูล สำรวจข้อมูล เตรียมข้อมูล เทรนโมเดลตั้งต้น จูนพารามิเตอร์ด้วย `GridSearchCV` ไปจนถึงการประเมินผล พร้อมบันทึกผลลัพธ์เป็นไฟล์ `.csv`, `.png` และ `.pkl`
 
-## Dataset and Experiment Setup
+## ข้อมูลชุดทดลองและการตั้งค่า (Dataset and Experiment Setup)
 
-| Setting | Value |
+| หัวข้อ | รายละเอียด |
 | :--- | :--- |
-| Dataset | `ECG of Cardiac Ailments Dataset` (`https://www.kaggle.com/datasets/akki2703/ecg-of-cardiac-ailments-dataset `) |
-| Raw data | 1,200 rows, 55 columns (300 samples per class: `AFF`, `ARR`, `CHF`, `NSR`) |
-| Missing values | 0 missing target (`ECG_signal`) rows; numeric features imputed with median during preprocessing |
-| Features | 54 numeric ECG features (excluding non-feature/target columns) |
-| Class labels | 4 classes: `AFF` (0), `ARR` (1), `CHF` (2), `NSR` (3) |
-| Train / Test | 80 / 20, stratified (`random_state=42`): 960 train (240/class) / 240 test (60/class) |
-| Algorithm | `DecisionTreeClassifier` (`random_state=42`) |
-| Models | Baseline (default parameters) and Tuned (`GridSearchCV`) |
-| Tuning | `GridSearchCV`, 5-fold stratified CV, 256 parameter sets (1,280 fits), `scoring = accuracy` |
-| Best parameters | `criterion='gini'`, `max_depth=10`, `min_samples_leaf=1`, `min_samples_split=2` (CV accuracy: `0.9729`) |
-| Metrics | Accuracy, Precision, Recall, F1-score (macro & weighted), confusion matrix, tree depth & leaves |
+| ชุดข้อมูล | `ECGCvdata.csv` (เก็บไว้ใน `data/ECGCvdata.csv`) |
+| ขนาดข้อมูลดิบ | 1,200 แถว, 55 คอลัมน์ (แบ่งเป็นคลาสละ 300 แถว: `AFF`, `ARR`, `CHF`, `NSR`) |
+| การจัดการค่าหาย | แถวที่ขาดคลาสเป้าหมาย (`ECG_signal`) มี 0 แถว; ฟีเจอร์ตัวเลขเติมค่าด้วยค่ามัธยฐาน (Median Imputation) |
+| ฟีเจอร์ที่ใช้เทรน | ฟีเจอร์ตัวเลขของสัญญาณ ECG จำนวน 54 คอลัมน์ |
+| คลาสเป้าหมาย | 4 คลาส: `AFF` (0), `ARR` (1), `CHF` (2), `NSR` (3) |
+| การแบ่งข้อมูล | Train 80% / Test 20% แบบ Stratified (`random_state=42`): Train 960 แถว (คลาสละ 240) / Test 240 แถว (คลาสละ 60) |
+| อัลกอริทึม | `DecisionTreeClassifier` (`random_state=42`) |
+| โมเดลที่เปรียบเทียบ | โมเดลตั้งต้น (Baseline: ค่าพารามิเตอร์เริ่มต้น) และโมเดลที่จูนแล้ว (Tuned: `GridSearchCV`) |
+| การจูนพารามิเตอร์ | `GridSearchCV`, 5-fold Stratified CV, ทดลอง 256 ชุดพารามิเตอร์ (รวม 1,280 fits), เกณฑ์ `scoring = accuracy` |
+| พารามิเตอร์ที่ดีที่สุด | `criterion='gini'`, `max_depth=10`, `min_samples_leaf=1`, `min_samples_split=2` (CV accuracy: `0.9729`) |
+| ตัวชี้วัด | Accuracy, Precision, Recall, F1-score (macro & weighted), Confusion Matrix, ความลึกของต้นไม้ และจำนวนใบ |
 
-## Workflow Flowchart
+## ผังงานการทำงาน (Workflow Flowchart)
 
 ```mermaid
 flowchart TD
-    A["data/ECGCvdata.csv (1200 x 55)"] --> B["Step 1: load_data.py<br/>result_csv/01_*"]
-    B --> C["Step 2: plot_data.py (EDA)<br/>result_plot/02_*.png"]
-    B --> D["Step 3: preprocess.py<br/>Clean, Encode, Stratified 80/20 Split<br/>train_data.csv / test_data.csv"]
-    D --> E["Step 4: decision_tree.py<br/>Baseline Decision Tree<br/>model/dt_base.pkl, result_csv/04_*"]
-    D --> F["Step 5: fine_tune.py<br/>GridSearchCV (5-fold CV)<br/>model/dt_best.pkl, result_csv/05_*"]
-    E --> G["Step 6: Evaluation & Comparison<br/>Confusion Matrix & Classification Report"]
+    A["data/ECGCvdata.csv (1200 x 55)"] --> B["Step 1: load_data.py<br/>โหลดข้อมูล -> result_csv/01_*"]
+    B --> C["Step 2: plot_data.py (EDA)<br/>สร้างกราฟสำรวจข้อมูล -> result_plot/02_*.png"]
+    B --> D["Step 3: preprocess.py<br/>เติมค่าหาย แปลงป้ายกำกับ แบ่ง 80/20<br/>train_data.csv / test_data.csv"]
+    D --> E["Step 4: decision_tree.py<br/>เทรน Baseline Decision Tree<br/>model/dt_base.pkl, result_csv/04_*"]
+    D --> F["Step 5: fine_tune.py<br/>จูนด้วย GridSearchCV (5-fold CV)<br/>model/dt_best.pkl, result_csv/05_*"]
+    E --> G["Step 6: ประเมินและเปรียบเทียบผล<br/>Confusion Matrix & Classification Report"]
     F --> G
