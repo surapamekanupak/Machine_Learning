@@ -24,7 +24,7 @@
 flowchart TD
     A["data/ECGCvdata.csv (1200 x 55)"] --> B["Step 1: load_data.py<br/>โหลดข้อมูล -> result_csv/01_*"]
     B --> C["Step 2: plot_data.py <br/>สร้างกราฟสำรวจข้อมูล -> result_plot/02_*.png"]
-    C --> D["Step 3: preprocess.py<br/>เติมค่าหาย แปลงป้ายกำกับ แบ่ง 80/20<br/>train_data.csv / test_data.csv"]
-    D --> E["Step 4: decision_tree.py<br/>เทรน Baseline Decision Tree<br/>model/dt_base.pkl, result_csv/04_*"]
-    E --> F["Step 5: fine_tune.py<br/>จูนด้วย GridSearchCV <br/>model/dt_best.pkl, result_csv/05_*"]
+    C --> D["Step 3: preprocess.py<br/>เติมค่าหาย แปลงป้ายกำกับ แบ่ง 80/20"]
+    D --> E["Step 4: decision_tree.py<br/>เทรน Baseline Decision Tree, result_csv/04_*"]
+    E --> F["Step 5: fine_tune.py<br/>จูนด้วย GridSearchCV , result_csv/05_*"]
     F --> G["Step 6: ประเมินและเปรียบเทียบผล"]
