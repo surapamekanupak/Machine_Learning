@@ -29,9 +29,8 @@ flowchart TD
     E --> F["Step 5: fine_tune.py<br/>จูนด้วย GridSearchCV , result_csv/05_*"]
     F --> G["Step 6: ประเมินและเปรียบเทียบผล"]
 ```
-
+#Project Structure
 ```text
-ML_Lab2/
 ├── load_data.py          # Step 1: โหลดไฟล์ ECGCvdata.csv -> result_csv/01_*
 ├── plot_data.py          # Step 2: สร้างกราฟสำรวจข้อมูล (EDA) -> result_plot/02_*.png
 ├── preprocess.py         # Step 3: เตรียมข้อมูล แปลงคลาส และแบ่ง train/test -> result_csv/train_data.csv, test_data.csv
